@@ -4,6 +4,7 @@ import unittest
 from typing import Any, cast
 
 from django.template import Context, Template
+from django.test import override_settings
 from django.utils.html import escape
 
 try:
@@ -81,6 +82,15 @@ Paragraph 2 with a link_
         t = Template("{% load markup %}{{ textile_content|textile }}")
         rendered = t.render(Context({"textile_content": self.textile_content})).strip()
         self.assertEqual(rendered, escape(self.textile_content))
+
+    @unittest.skipUnless(markdown, "markdown not installed")
+    @override_settings(DEFAULT_MARKWHAT_EXTENSIONS=["nl2br"])
+    def test_markdown_default_extensions(self) -> None:
+        context = Context({"value": "one\ntwo"})
+        default = Template("{% load markup %}{{ value|markdown }}")
+        explicit = Template('{% load markup %}{{ value|markdown:"toc" }}')
+        self.assertIn("<br", default.render(context))
+        self.assertEqual(explicit.render(context), "<p>one\ntwo</p>")
 
     @unittest.skipUnless(markdown, "markdown not installed")
     def test_markdown(self) -> None:

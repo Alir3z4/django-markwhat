@@ -112,6 +112,12 @@ settings`_ for details on what these settings are.
 Markdown
 --------
 
+Set ``DEFAULT_MARKWHAT_EXTENSIONS`` in your Django settings to choose the
+extensions used by ``{{ value|markdown }}``. An explicit filter argument
+such as ``{{ value|markdown:"toc" }}`` replaces these defaults. For example::
+
+    DEFAULT_MARKWHAT_EXTENSIONS = ["nl2br", "fenced_code"]
+
 The Python Markdown library supports options named "safe_mode" and
 "enable_attributes". Both relate to the security of the output. To enable both
 options in tandem, the markdown filter supports the "safe" argument.
