@@ -58,7 +58,10 @@ def markdown(value: str, args: str = "") -> str:
     """
     import markdown
 
-    extensions = [e for e in args.split(",") if e]
+    if args:
+        extensions = [e for e in args.split(",") if e]
+    else:
+        extensions = getattr(settings, "DEFAULT_MARKWHAT_EXTENSIONS", [])
     if len(extensions) > 0 and extensions[0] == "safe":
         extensions = extensions[1:]
 
